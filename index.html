@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sharon Solar Vista, LLC</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Rajdhani:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f7f7f5;
+      --surface: #ffffff;
+      --border: #e2e0db;
+      --border-light: #eeece8;
+      --text: #1c1c1a;
+      --text-muted: #8a8680;
+      --accent: #3a6b4a;
+      --accent-light: #4e8a60;
+      --accent-bg: #f0f5f1;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 40px 0;
+      animation: fadeUp 0.7s ease both;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .logo-mark svg {
+      width: 44px;
+      height: 44px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .header-text h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: clamp(22px, 3vw, 32px);
+      letter-spacing: 0.02em;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .header-text h1 span {
+      color: var(--accent);
+    }
+
+    .entity-type {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .nav-contact a {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+      transition: border-color 0.2s;
+    }
+
+    .nav-contact a:hover {
+      border-color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      padding: 56px 0 52px;
+      border-bottom: 1px solid var(--border);
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+
+    .hero-label {
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-label::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+      opacity: 0.5;
+    }
+
+    .hero p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(17px, 2.2vw, 22px);
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--text);
+      max-width: 600px;
+    }
+
+    /* Details */
+    .details {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--border);
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+
+    .detail-item {
+      padding-right: 40px;
+      margin-right: 40px;
+      border-right: 1px solid var(--border-light);
+    }
+
+    .detail-item:last-child {
+      border-right: none;
+      margin-right: 0;
+      padding-right: 0;
+    }
+
+    .detail-label {
+      font-size: 9px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .detail-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .detail-value.highlight {
+      color: var(--accent);
+    }
+
+    /* Project */
+    .project {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--border);
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+
+    .section-label {
+      font-size: 9px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 32px 36px;
+      position: relative;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--accent);
+      opacity: 0.6;
+    }
+
+    .project-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: 20px;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .project-card p {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--text-muted);
+      max-width: 560px;
+    }
+
+    .project-meta {
+      margin-top: 24px;
+      display: flex;
+      gap: 36px;
+      flex-wrap: wrap;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .meta-item .m-label {
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .meta-item .m-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      color: var(--accent);
+    }
+
+    /* Contact */
+    .contact {
+      padding: 52px 0 72px;
+      animation: fadeUp 0.7s 0.4s ease both;
+    }
+
+    .contact-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .contact-text p {
+      font-size: 13px;
+      line-height: 1.8;
+      color: var(--text-muted);
+      max-width: 380px;
+      margin-top: 8px;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--surface);
+      background: var(--accent);
+      text-decoration: none;
+      padding: 14px 28px;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .contact-link:hover {
+      background: var(--accent-light);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .footer-inner p {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 24px; }
+      .header-inner { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .nav-contact { align-self: flex-start; }
+      .details-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+      .detail-item { border-right: none; margin-right: 0; padding-right: 0; }
+      .contact-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-inner">
+      <div class="header-left">
+        <div class="logo-mark">
+          <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="22" cy="22" r="21" stroke="#3a6b4a" stroke-width="0.75" opacity="0.4"/>
+            <circle cx="22" cy="22" r="7" fill="none" stroke="#3a6b4a" stroke-width="1.2"/>
+            <line x1="22" y1="3"  x2="22" y2="11" stroke="#3a6b4a" stroke-width="1" opacity="0.6"/>
+            <line x1="22" y1="33" x2="22" y2="41" stroke="#3a6b4a" stroke-width="1" opacity="0.6"/>
+            <line x1="3"  y1="22" x2="11" y2="22" stroke="#3a6b4a" stroke-width="1" opacity="0.6"/>
+            <line x1="33" y1="22" x2="41" y2="22" stroke="#3a6b4a" stroke-width="1" opacity="0.6"/>
+            <line x1="7"  y1="7"  x2="13" y2="13" stroke="#3a6b4a" stroke-width="1" opacity="0.35"/>
+            <line x1="37" y1="7"  x2="31" y2="13" stroke="#3a6b4a" stroke-width="1" opacity="0.35"/>
+            <line x1="7"  y1="37" x2="13" y2="31" stroke="#3a6b4a" stroke-width="1" opacity="0.35"/>
+            <line x1="37" y1="37" x2="31" y2="31" stroke="#3a6b4a" stroke-width="1" opacity="0.35"/>
+          </svg>
+        </div>
+        <div class="header-text">
+          <h1>Sharon <span>Solar</span> Vista</h1>
+          <p class="entity-type">Limited Liability Company &nbsp;·&nbsp; New York</p>
+        </div>
+      </div>
+      <div class="nav-contact">
+        <a href="mailto:admin@sharonsolarvista.com">Contact</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-label">Project Overview</div>
+    <p>Sharon Solar Vista, LLC is a New York limited liability company formed for the development of a utility-scale community distributed generation solar facility in Columbia County, New York.</p>
+  </div>
+</section>
+
+<section class="details">
+  <div class="container">
+    <div class="details-grid">
+      <div class="detail-item">
+        <p class="detail-label">Entity Type</p>
+        <p class="detail-value">NY Limited Liability Company</p>
+      </div>
+      <div class="detail-item">
+        <p class="detail-label">Location</p>
+        <p class="detail-value">Columbia County<br>New York</p>
+      </div>
+      <div class="detail-item">
+        <p class="detail-label">Utility Territory</p>
+        <p class="detail-value highlight">National Grid<br>NYISO Zone F</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="project">
+  <div class="container">
+    <p class="section-label">Facility</p>
+    <div class="project-card">
+      <h3>Sharon Vista Solar Facility</h3>
+      <p>A community solar project developed under New York's Value of Distributed Energy Resources (VDER) tariff, serving subscribers within National Grid's service territory in the Hudson Valley and Capital Region.</p>
+      <div class="project-meta">
+        <div class="meta-item">
+          <p class="m-label">Capacity</p>
+          <p class="m-value">5 MW-AC</p>
+        </div>
+        <div class="meta-item">
+          <p class="m-label">Program</p>
+          <p class="m-value">NY Community Distributed Generation</p>
+        </div>
+        <div class="meta-item">
+          <p class="m-label">Interconnection</p>
+          <p class="m-value">National Grid</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="contact-text">
+        <p class="section-label">Contact</p>
+        <p>For inquiries regarding this project or entity, please contact us by email.</p>
+      </div>
+      <a class="contact-link" href="mailto:admin@sharonsolarvista.com">
+        admin@sharonsolarvista.com
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <p>Sharon Solar Vista, LLC &nbsp;·&nbsp; New York</p>
+      <p>Community Solar Development</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
